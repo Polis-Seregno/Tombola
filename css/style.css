@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body {
+  background: var(--page);
+  color: var(--ink);
+    font-family: "Poppins", serif;
+}
+
+.intestazione {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--primary);
+  color: #fff;
+}
+.intestazione h1 { margin: 0; font-size: 26px; }
+
+.btn-tema, .btn-tema:hover, .btn-tema:disabled {
+  background: var(--button);
+  border-color: var(--button);
+  color: var(--button-text);
+  font-weight: bold;
+}
+.btn-tema:hover { background: var(--button-hover); }
+
+/* impostazioni */
+.setup { max-width: 480px; }
+.anteprima { display: flex; gap: 4px; }
+.anteprima span {
+  width: 36px;
+  line-height: 36px;
+  text-align: center;
+  background: var(--cell);
+  border: 1px solid var(--border);
+}
+.anteprima .uscito { background: var(--called); color: #fff; }
+
+/* tabellone */
+.pagina-tabellone {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.gioco {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+  padding: 12px;
+}
+.tabellone {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  gap: 4px;
+}
+.tabellone div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: min(2.5vw, 4vh);
+  font-weight: bold;
+}
+.tabellone .uscito {
+    background: var(--called);
+    color: #fff;
+    border-radius: 10px;
+}
+.tabellone .appena-uscito {
+    box-shadow: inset 0 0 0 4px var(--accent);
+    background: var(--latest);
+}
+
+.comandi {
+  width: 240px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+.ultimo {
+  font-size: min(96px, 14vh);
+  font-weight: bold;
+  color: var(--ultimo-color);
+    border-radius: 100%;
+    margin: 10px;
+    border: 1px solid;
+    background: var(--ultimo-background);
+}
+.conteggio { margin: 10px 0; font-size: 13px; }
+
+.comandi h2 { font-size: 15px; margin: 16px 0 6px; text-align: left; }
+
+.storico {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+.proiezione .comandi {
+    width: 180px;
+}
+.proiezione .comandi > :not(div:first-child, .ultimo) {
+    display: none !important;
+}
+.proiezione .tabellone div {
+    font-size: min(4vw, 6vh);
+}
+
+
+@media (max-width: 700px) {
+  .pagina-tabellone { height: auto; }
+  .gioco { flex-direction: column; }
+  .tabellone { flex: none; height: 60vh; }
+  .comandi, .proiezione .comandi { width: auto; }
+}

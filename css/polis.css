@@ -1,0 +1,16 @@
+:root {
+  --primary: #001f60;
+  --accent: #fce300;
+  --latest: #00b5e2;
+  --ultimo-color: #f7f3e9;
+  --ultimo-background:#00b5e2;
+  --page: #fff;
+  --surface: #fff;
+  --cell: #e9f4f9;
+  --ink: #001f60;
+  --called: #001f60;
+  --button: #fce300;
+  --button-hover: #e4cc00;
+  --button-text: #001f60;
+  --border: #ccc;
+}
