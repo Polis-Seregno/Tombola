@@ -106,11 +106,25 @@ body {
 }
 
 .proiezione .comandi {
-    width: 180px;
+    width: 220px;
 }
-.proiezione .comandi > :not(div:first-child, .ultimo) {
+.proiezione .comandi > :not(div:first-child, .ultimo, .qr-box) {
     display: none !important;
 }
+
+/* QR code: visibile solo in proiezione */
+.qr-box { display: none; }
+.proiezione .qr-box {
+    display: block;
+    max-width: 220px;
+    margin: 0 auto;
+    padding: 8px;
+    background: #fff;
+    color: #000;
+    border-radius: 10px;
+}
+.qr-box svg { display: block; width: 100%; height: auto; }
+.qr-box small { display: block; margin-top: 4px; font-size: 11px; line-height: 1.2; }
 .proiezione .tabellone div {
     font-size: min(4vw, 6vh);
 }

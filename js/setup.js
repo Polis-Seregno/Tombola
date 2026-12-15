@@ -21,6 +21,7 @@ cambiaTema();
 document.getElementById("setupForm").onsubmit = function (e) {
   e.preventDefault();
   localStorage.removeItem("tombolaDrawnNumbers");
+  localStorage.removeItem("tombolaRoom");
   apriTabellone(projection.checked);
 };
 

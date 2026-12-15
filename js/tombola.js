@@ -7,6 +7,18 @@ const undoBtn = document.getElementById("undoBtn");
 const projectionBtn = document.getElementById("projectionBtn");
 const caselle = [];
 
+// ogni partita ha il suo codice, creato la prima volta e azzerato da "Nuova partita"
+let stanza = localStorage.getItem("tombolaRoom");
+if (!stanza) {
+  stanza = nuovaStanza();
+  localStorage.setItem("tombolaRoom", stanza);
+}
+
+const qr = qrcode(0, "M");
+qr.addData(new URL("giocatore.html", location.href).href + "#" + stanza);
+qr.make();
+document.getElementById("qrCode").innerHTML = qr.createSvgTag({ cellSize: 1, margin: 0, scalable: true });
+
 document.getElementById("tema").href = "css/" + (config.theme || "natale.css");
 
 for (let n = 1; n <= 90; n++) {
@@ -33,6 +45,7 @@ function aggiorna() {
   undoBtn.disabled = usciti.length === 0;
 
   localStorage.setItem("tombolaDrawnNumbers", JSON.stringify(usciti));
+  pubblica(stanza, { theme: config.theme || "natale.css", drawn: usciti });
 }
 
 function estrai() {

@@ -1,0 +1,27 @@
+.giocatore {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 12px;
+  text-align: center;
+}
+.stato { font-size: 13px; }
+
+.giocatore .ultimo {
+  width: 110px;
+  height: 110px;
+  margin: 8px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+}
+
+.giocatore .tabellone {
+  grid-template-rows: none;
+  gap: 3px;
+}
+.giocatore .tabellone div {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  font-size: min(4vw, 20px);
+}
