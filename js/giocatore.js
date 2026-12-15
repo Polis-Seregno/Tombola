@@ -21,6 +21,7 @@ function mostra(usciti) {
   document.getElementById("currentNumber").textContent = ultimo || "-";
   document.getElementById("drawnCount").textContent = usciti.length;
   document.getElementById("remainingCount").textContent = 90 - usciti.length;
+  document.getElementById("historyList").textContent = [...usciti].reverse().join("  ");
 }
 
 function ricevi(dati) {
