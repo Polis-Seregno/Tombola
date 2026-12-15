@@ -17,7 +17,7 @@ if (!stanza) {
 const qr = qrcode(0, "M");
 qr.addData(new URL("giocatore.html", location.href).href + "#" + stanza);
 qr.make();
-document.getElementById("qrCode").innerHTML = qr.createSvgTag({ cellSize: 1, margin: 0, scalable: true });
+//document.getElementById("qrCode").innerHTML = qr.createSvgTag({ cellSize: 1, margin: 0, scalable: true });
 
 document.getElementById("tema").href = "css/" + (config.theme || "natale.css");
 
