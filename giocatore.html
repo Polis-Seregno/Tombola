@@ -16,10 +16,19 @@
   </header>
 
   <main class="giocatore">
-    <div>Ultimo numero</div>
-    <div id="currentNumber" class="ultimo" aria-live="polite">-</div>
-    <p class="conteggio">Estratti <b id="drawnCount">0</b>, da estrarre <b id="remainingCount">90</b></p>
-    <div id="numberBoard" class="tabellone"></div>
+    <p class="conteggio">Estratti <b id="drawnCount">0</b> &middot; Da estrarre <b id="remainingCount">90</b></p>
+
+    <div class="schema">
+      <div id="numberBoard" class="tabellone"></div>
+
+      <aside class="laterale">
+        <div class="laterale-in">
+          <div>Ultimo numero</div>
+          <div id="currentNumber" class="ultimo" aria-live="polite">-</div>
+          <div id="historyList" class="storico"></div>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <script src="js/sync.js"></script>
