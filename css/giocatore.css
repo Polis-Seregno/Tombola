@@ -1,27 +1,51 @@
 .giocatore {
-  max-width: 520px;
+  max-width: 560px;
   margin: 0 auto;
-  padding: 12px;
-  text-align: center;
+  padding: 10px;
 }
 .stato { font-size: 13px; }
+.giocatore .conteggio { margin: 0 0 8px; text-align: center; }
 
-.giocatore .ultimo {
-  width: 110px;
-  height: 110px;
-  margin: 8px auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 56px;
+.schema {
+  display: grid;
+  grid-template-columns: 1fr clamp(84px, 24vw, 130px);
+  gap: 8px;
 }
 
 .giocatore .tabellone {
   grid-template-rows: none;
-  gap: 3px;
+  gap: 2px;
 }
 .giocatore .tabellone div {
   aspect-ratio: 1;
-  border-radius: 6px;
-  font-size: min(4vw, 20px);
+  border-radius: 5px;
+  font-size: min(2.9vw, 15px);
+}
+
+/* colonna di destra: alta quanto il tabellone, la lista scorre al suo interno */
+.laterale { position: relative; }
+.laterale-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  font-size: 13px;
+}
+.giocatore .ultimo {
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(30px, 9vw, 52px);
+}
+.giocatore .storico {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  text-align: center;
+  white-space: pre-wrap;
+  font-size: 14px;
 }
