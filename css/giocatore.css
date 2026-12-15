@@ -1,29 +1,40 @@
+html { -webkit-text-size-adjust: 100%; }
+
 .giocatore {
-  max-width: 560px;
-  margin: 0 auto;
   padding: 10px;
 }
 .stato { font-size: 13px; }
 .giocatore .conteggio { margin: 0 0 8px; text-align: center; }
 
+/* tabellone a sinistra, ultimo numero e lista a destra; il gruppo sta al centro */
 .schema {
-  display: grid;
-  grid-template-columns: 1fr clamp(84px, 24vw, 130px);
+  display: flex;
   gap: 8px;
+  justify-content: center;
 }
 
+/* il tabellone si allarga con lo schermo ma non supera l'altezza disponibile
+   (utile con il telefono in orizzontale) */
 .giocatore .tabellone {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: calc((100vh - 130px) * 10 / 9);
+  max-width: calc((100dvh - 130px) * 10 / 9);
   grid-template-rows: none;
   gap: 2px;
 }
 .giocatore .tabellone div {
   aspect-ratio: 1;
   border-radius: 5px;
-  font-size: min(2.9vw, 15px);
+  font-size: clamp(10px, min(2.7vw, 3.8vh), 30px);
+  font-size: clamp(10px, min(2.7vw, 3.8dvh), 30px);
 }
 
 /* colonna di destra: alta quanto il tabellone, la lista scorre al suo interno */
-.laterale { position: relative; }
+.laterale {
+  position: relative;
+  flex: 0 0 clamp(84px, 24vw, 130px);
+}
 .laterale-in {
   position: absolute;
   inset: 0;
